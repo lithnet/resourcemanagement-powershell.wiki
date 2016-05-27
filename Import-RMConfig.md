@@ -1,5 +1,5 @@
 ## Description
-The ```Import-RMConfig``` cmdlet is used to import a configuration definition from an XML file. See the topic on [[Configuration Management]] for more details.
+The ```Import-RMConfig``` cmdlet is used to import a configuration definition from an XML file. See the topic on [[configuration management|configuration-management]] for more details.
 ## Syntax
 ```
 Import-RMConfig -File <string> [-Preview] [-Verbose]
