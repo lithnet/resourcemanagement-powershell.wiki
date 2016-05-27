@@ -4,3 +4,4 @@
 * [[Cmdlet reference|cmdlet-reference]]
 * [[Working with different data and attribute types|working-with-different-data-and-attribute-types]]
 * [[Xpath cheat sheet|xpath-expression-examples]]
+* [[Configuration management]]
