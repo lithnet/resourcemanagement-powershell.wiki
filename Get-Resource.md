@@ -28,7 +28,7 @@ Optional. A list of attributes that should be retrieved for the object. If this 
 ## Examples
 ```powershell
 # Get a resource by its object ID
-$obj = Get-Resource -ID 7fb2b853-24f0-4498-9534-4e10589723c4
+$obj = Get-Resource -ID '7fb2b853-24f0-4498-9534-4e10589723c4'
 
 # Get a Person using its AccountName attribute
 $obj = Get-Resource -ObjectType Person -AttributeName AccountName -AttributeValue testuser
