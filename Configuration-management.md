@@ -1,6 +1,8 @@
 The PowerShell module has its own built-in support for configuration management and control within the FIM service. Using an XML file, you can define how resources should appear in the FIM service, and use the [[Import-RMConfig]] cmdlet to create, update, and delete resources and attributes as appropriate.
 The module also supports the use of variables and placeholders to make transitioning configuration between environments as seamless as possible.
 
+Ike Ugochuku has produced [a getting started guide](https://tlktechidentitythoughts.wordpress.com/2016/06/25/vblog-introduction-to-lithnet-rm-config/) to introduce you to configuration management and [[Import-RMConfig]].
+
 ## XML File Reference
 * [[ConfigSync file]]
  * [[Variables element]]
