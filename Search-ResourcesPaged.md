@@ -3,13 +3,13 @@ The ```Search-ResourcesPaged``` cmdlet allows you to perform a query for multipl
 By default, the cmdlet returns only the ObjectType, ObjectID, and DisplayName attributes for the objects matched by the query string. Use the ```ExpectedObjectClass``` or ```AttributesToGet``` parameters to control the attributes that are returned.
 ## Syntax
 ```
-Search-Resources -Xpath <string | XPathExpression> [-ExpectedObjectClass <string>] [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-ExpectedObjectClass <string>] [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending] [-Locale <string>]
 ```
 ```
-Search-Resources -Xpath <string | XPathExpression> [-AttributesToGet <string[]>]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-AttributesToGet <string[]>]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending] [-Locale <string>]
 ```
 ```
-Search-Resources -Xpath <string | XPathExpression> [-Unconstrained]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-Unconstrained]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]>] [-Descending] [-Locale <string>]
 ```
 ## Parameters
 ##### XPath
@@ -28,7 +28,10 @@ Optional. Specifies how many results should be retrieved per page.
 Optional. Specifies a list of attribute names used to order the results
 ##### Descending
 Optional. Specifies that the sort attributes should be sorted in descending order (default is ascending)
+##### Locale
+Optional. Specifies the language code of the culture to localize the representation of the resource in. This requires the appropriate language packs to be installed on the FIM/MIM Service. e.g en-US, de-de, ja-jp, es-es, it-it.
 ## Examples
+#### Iterate through a result set one page at a time
 The following example shows how to use the pager to iterate through a result set one page a time
 ```powershell
 # Get a pager to enumerate all sets
@@ -50,7 +53,7 @@ while ($pager.HasMoreItems)
 # Repeat until all results have been processed
 }
 ```
-
+#### Iterate through the result set, starting from a specific point
 The following example shows how to move position in the result set, and starts the operation from the 50th set.
 ```powershell
 $pager = Search-ResourcesPaged -Xpath "/Set";
