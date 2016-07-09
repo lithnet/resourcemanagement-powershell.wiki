@@ -4,13 +4,13 @@ The ```Get-Resource``` cmdlet allows you retrieve a single object from the FIM S
 Note, that this cmdlet will throw a ```TooManyResults``` exception if more than one object is returned from an anchor attribute/value pair search. To return multiple objects, use the [Search-Resources] cmdlet.
 ## Syntax
 ```
-Get-Resource -ID <object> [-AttributesToGet <string[]>] -Locale <string>
+Get-Resource -ID <object> [-AttributesToGet <string[]>] [-Locale <string>]
 ```
 ```
-Get-Resource -ObjectType <string> -AttributeName <string> -AttributeValue <object> [-AttributesToGet <string[]>] -Locale <string>
+Get-Resource -ObjectType <string> -AttributeName <string> -AttributeValue <object> [-AttributesToGet <string[]>] [-Locale <string>]
 ```
 ```
-Get-Resource -ObjectType <string> -AttributeValuePairs<Hashtable> [-AttributesToGet <string[]>] -Locale <string>
+Get-Resource -ObjectType <string> -AttributeValuePairs<Hashtable> [-AttributesToGet <string[]>] [-Locale <string>]
 ```
 ## Parameters
 ##### ID 
