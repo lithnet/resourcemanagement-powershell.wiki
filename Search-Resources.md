@@ -3,13 +3,13 @@ The ```Search-Resources``` cmdlet allows you to perform a query for multiple obj
 By default, the cmdlet returns only the ObjectType, ObjectID, and DisplayName attributes for the objects matched by the query string. Use the ```ExpectedObjectClass``` or ```AttributesToGet``` parameters to control the attributes that are returned.
 ## Syntax
 ```
-Search-Resources -Xpath <string | XPathExpression> [-ExpectedObjectClass <string>] [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-ExpectedObjectClass <string>] [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending] [-Locale <string>]
 ```
 ```
-Search-Resources -Xpath <string | XPathExpression> [-AttributesToGet <string[]>]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-AttributesToGet <string[]>]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending] [-Locale <string>]
 ```
 ```
-Search-Resources -Xpath <string | XPathExpression> [-Unconstrained]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending]
+Search-Resources -Xpath <string | XPathExpression> [-Unconstrained]  [-MaxResults <int>] [-PageSize <int>] [-SortAttributes <string[]] [-Descending] [-Locale <string>]
 ```
 ## Parameters
 ##### XPath
@@ -28,22 +28,38 @@ Optional. Specifies how many results should be retrieved per page.
 Optional. Specifies a list of attribute names used to order the results
 ##### Descending
 Optional. Specifies that the sort attributes should be sorted in descending order (default is ascending)
+##### Locale
+Optional. Specifies the language code of the culture to localize the representation of the resource in. This requires the appropriate language packs to be installed on the FIM/MIM Service. e.g en-US, de-de, ja-jp, es-es, it-it.
 ## Examples
+#### Get all sets
 ```powershell
-# Get all sets
+# This command will retrieve all sets, but as neither the AttributesToGet or ExpectedObjectType parameters have been specified, only the ObjectID and ObjectType attributes will be returned
 Search-Resources -Xpath "/Set"
-
+```
+#### Get resources with specific attributes
+```powershell
 # Get all users with AccountName starting with 't', returning only the AccountName and Domain attributes
 Search-Resources -Xpath "/Set[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain")
-
+```
+#### Get first 20 resources matching a criteria
+```powershell
 # Get the first 20 users with AccountName starting with 't', returning only the AccountName and Domain attributes. The results will be sorted by DisplayName and AccountName
 Search-Resources -Xpath "/Set[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain") -MaxResults 20 -SortAttributes @("DisplayName","AccountName")
-
-# Gets all WorkflowDefinition objects, returning all the attributes that are present on the WorkflowDefinition
+```
+#### Get resources with a known object type
+```powershell
+# This command gets all workflow definition objects. As the object type returned from the query is known, the command will return all attributes in the schema for the WorkflowDefinition type as part of the result set
 Search-Resources -Xpath "/WorkflowDefinition" -ExpectedObjectType WorkflowDefinition
-
+```
+#### Get resources using the XPath query builder
+```powershell
 # Creates an expression that searches for users with the account name 'ryan'
 $query = New-XPathQuery -AttributeName "AccountName" -Operator Equals -Value "ryan"
 $expression = New-XPathExpression -ObjectType "Person" -QueryObject $query
 Search-Resources $expression
+```
+#### Get the localized representation of a set of resources
+```powershell
+# Gets all ObjectTypeDescription objects localized in Italian
+Search-Resources -XPath "/ObjectTypeDescription" -ExpectedObjectType "ObjectTypeDescription" -Locale it-IT
 ```
