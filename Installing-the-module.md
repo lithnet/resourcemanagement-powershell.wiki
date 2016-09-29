@@ -1,7 +1,7 @@
 # Installing the PowerShell module
 ## Prerequsites
 * PowerShell 3.0 or higher must be installed
-* .NET 4.0 must be installed
+* .NET 4.0 or higher must be installed
 
 ## Installation process
 * Download and run the [installer](https://github.com/lithnet/resourcemanagement-powershell/releases)
