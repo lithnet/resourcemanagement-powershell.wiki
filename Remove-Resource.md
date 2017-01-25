@@ -18,12 +18,12 @@ One or more ResourceObjects returned from [Get-Resource] or [Search-Resources] t
 Remove-Resource -ID 4107f14e-e73d-479c-87bd-5293d314a260
 
 # Get a Person using its AccountName attribute, and delete it
-Remove-Resource | Get-Resource -ObjectType Person -AttributeName AccountName -AttributeValue testuser
+Get-Resource -ObjectType Person -AttributeName AccountName -AttributeValue testuser | Remove-Resource
 
 # Delete all email templates one at a time
-Remove-Resource | Search-Resource -Xpath "/EmailTemplate"
+Search-Resources -Xpath "/EmailTemplate" | Remove-Resource
 
 # Delete all email templates as a composite operation
-$resources = Search-Resource -Xpath "/EmailTemplate"
+$resources = Search-Resources -Xpath "/EmailTemplate"
 Remove-Resource $resources
 ```
