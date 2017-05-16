@@ -90,3 +90,97 @@ The following demonstrates how to describe a set, workflow and MPR in an XML fil
   </Operations>
 </Lithnet.ResourceManagement.ConfigSync>
 ```
+## Default XSD Schema
+The following is the complete XSD schema that can be used for validating a ResourceManagement Configuration file.
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Lithnet.ResourceManagement.ConfigSync">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Variables" type="xs:string" />
+        <xs:element name="Operations">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" name="ResourceOperation">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="AnchorAttributes">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element maxOccurs="unbounded" name="AnchorAttribute" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="AttributeOperations">
+                      <xs:complexType mixed="true">
+                        <xs:sequence>
+                          <xs:element maxOccurs="unbounded" name="AttributeOperation">
+                            <xs:complexType>
+                              <xs:simpleContent>
+                                <xs:extension base="xs:string">
+                                  <xs:attribute name="operation" use="required">
+                                    <xs:simpleType>
+                                      <xs:restriction base="xs:string">
+                                        <xs:enumeration value="none"/>
+                                        <xs:enumeration value="add"/>
+                                        <xs:enumeration value="replace"/>
+                                        <xs:enumeration value="delete"/>
+                                      </xs:restriction>
+                                    </xs:simpleType>
+                                  </xs:attribute>
+                                  <xs:attribute name="name" type="xs:string" use="required" />
+                                  <xs:attribute name="type" use="optional">
+                                    <xs:simpleType>
+                                      <xs:restriction base="xs:string">
+                                        <xs:enumeration value="file"/>
+                                        <xs:enumeration value="xmlref"/>
+                                        <xs:enumeration value="filter"/>
+                                        <xs:enumeration value="ref"/>
+                                      </xs:restriction>
+                                    </xs:simpleType>
+                                  </xs:attribute>
+                                </xs:extension>
+                              </xs:simpleContent>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="operation" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">                        
+                        <xs:enumeration value="Add"/>
+                        <xs:enumeration value="Add Update"/>
+                        <xs:enumeration value="Delete"/>
+                        <xs:enumeration value="Update"/>
+                        <xs:enumeration value="None"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="resourceType" type="xs:string" use="required" />
+                  <xs:attribute name="id" type="xs:string" use="required" />
+                  <xs:attribute name="refresh-schema" use="optional" >
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="before-operation"/>
+                        <xs:enumeration value="after-operation"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="locale" type="xs:string" use="optional" />
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+          <xs:unique name="idUniqueKey">
+            <xs:selector xpath="ResourceOperation" />
+            <xs:field xpath="@id" />
+          </xs:unique>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+```
