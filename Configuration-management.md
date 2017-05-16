@@ -91,7 +91,7 @@ The following demonstrates how to describe a set, workflow and MPR in an XML fil
 </Lithnet.ResourceManagement.ConfigSync>
 ```
 ## Default XSD Schema
-The following is the complete XSD schema that can be used for validating a ResourceManagement Configuration file.
+The following is the complete XSD schema that can be used for validating a ResourceManagement Configuration file. Thanks to Thomas Weyermann for documenting this.
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
