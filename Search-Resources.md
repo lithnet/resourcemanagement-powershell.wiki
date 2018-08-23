@@ -39,12 +39,12 @@ Search-Resources -Xpath "/Set"
 #### Get resources with specific attributes
 ```powershell
 # Get all users with AccountName starting with 't', returning only the AccountName and Domain attributes
-Search-Resources -Xpath "/Set[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain")
+Search-Resources -Xpath "/Person[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain")
 ```
 #### Get first 20 resources matching a criteria
 ```powershell
 # Get the first 20 users with AccountName starting with 't', returning only the AccountName and Domain attributes. The results will be sorted by DisplayName and AccountName
-Search-Resources -Xpath "/Set[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain") -MaxResults 20 -SortAttributes @("DisplayName","AccountName")
+Search-Resources -Xpath "/Person[starts-with(AccountName, 't')]" -AttributesToGet @("AccountName","Domain") -MaxResults 20 -SortAttributes @("DisplayName","AccountName")
 ```
 #### Get resources with a known object type
 ```powershell
